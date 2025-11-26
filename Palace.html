@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chowmahalla Palace — Royal Heritage</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* GLOBAL VARIABLES */
+:root{
+  --gold: #c9a34a;
+  --dark: #0f1724;
+  --muted: #8b8990;
+  --bg: #f7f5f2;
+  --card: #ffffff;
+  --text: #0f1724;
+  --accent: #3b3a3f;
+}
+
+/* DARK MODE CLASS */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+.dark-mode .navbar { background-color: #0b0b0b !important; }
+.dark-mode .card, 
+.dark-mode .history-card,
+.dark-mode .review-card { 
+  background-color: #1e1e1e; 
+  color: #f0f0f0; 
+}
+.dark-mode .ticket-card { background-color: #2a2a2a; }
+.dark-mode footer { background: #0b0b0b; color: #fff; }
+.dark-mode a { color: #ffdd57 !important; }
+
+/* BASE */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Montserrat", sans-serif;
+}
+
+/* NAVBAR */
+.navbar-royal { background: #000; }
+
+/* HERO */
+.hero {
+  height: 70vh;
+  background-image: url('Chowmahalla.jpg');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  position: relative;
+}
+.hero::after {
+  content:"";
+  position: absolute;
+  inset:0;
+  background: rgba(0,0,0,0.4);
+}
+.hero .container { position: relative; z-index:2; }
+
+/* SECTIONS */
+.section-title {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 1rem;
+}
+
+/* CARDS */
+.history-card, .ticket-card, .review-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* GALLERY */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+}
+.gallery-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* BACK TO TOP */
+#topBtn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: var(--gold);
+  color: #111;
+  border: none;
+  padding: .6rem .75rem;
+  border-radius: 50%;
+  display: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Chowmahalla Palace</a>
+
+    <!-- DARK MODE BUTTON -->
+    <button id="themeToggle" class="btn btn-outline-light btn-sm ms-3" aria-label="Toggle Dark Mode">
+      🌙
+    </button>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#history">History</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tickets">Tickets</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Visit</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero d-flex align-items-center">
+  <div class="container">
+    <h1 class="mb-3">Chowmahalla Palace</h1>
+    <p class="lead">Experience the royal heritage of Hyderabad, from ornate halls to grand courtyards.</p>
+    <a href="#tickets" class="btn btn-warning">Buy Tickets</a>
+  </div>
+</header>
+
+<main class="container my-5">
+
+<!-- HISTORY -->
+<section id="history" class="mb-5">
+  <h2 class="section-title">A Short History</h2>
+  <div class="history-card">
+    Chowmahalla Palace, home to the Nizams of Hyderabad, reflects centuries of royal grandeur.  
+    Built between the 18th and 19th centuries, it served as the Asaf Jahi dynasty's seat of power.  
+    The palace houses the Khilwat Mubarak, Durbar Hall, manicured gardens, and priceless artifacts.  
+    Over time, it has been restored and preserved as a museum, offering visitors a glimpse into Hyderabad's royal past.
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="mb-5">
+  <h3 class="section-title">Gallery</h3>
+  <div class="gallery-grid">
+    <img src="Courtyard-1.jpg" alt="Chowmahalla Palace Courtyard 1">
+    <img src="Durbar Hall.jpg" alt="Durbar Hall Interior">
+    <img src="ClockTower.jpg" alt="Chowmahalla Palace Clock Tower">
+    <img src="Textiles.jpg" alt="Royal Textiles and Artifacts">
+    <img src="Courtyard-2.jpg" alt="Chowmahalla Palace Courtyard 2">
+    <img src="weapons.jpg" alt="Royal Weapons Collection">
+  </div>
+</section>
+
+<!-- TICKETS & VISITOR INFO -->
+<section id="tickets" class="mb-5">
+  <h3 class="section-title">Tickets & Visitor Info</h3>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="history-card">
+        <h5>Visiting Hours</h5>
+        <p><strong>Open:</strong> 10:00 AM – 5:00 PM (Saturday to Thursday)</p>
+        <p><strong>Closed:</strong> Every Friday</p>
+        <p class="text-muted small mb-0">Ticket counter closes at 4:00 PM.</p>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="history-card">
+        <h5>Entry Fees (Official)</h5>
+        <table class="table mb-2">
+          <tbody>
+            <tr>
+              <td>Indian Adults</td>
+              <td class="text-end"><strong>₹150</strong></td>
+            </tr>
+            <tr>
+              <td>Indian Children / Students</td>
+              <td class="text-end"><strong>₹50</strong></td>
+            </tr>
+            <tr>
+              <td>Foreign Tourists</td>
+              <td class="text-end"><strong>₹500</strong></td>
+            </tr>
+            <tr>
+              <td>Photography Fee</td>
+              <td class="text-end">₹1000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-3 g-4">
+    <div class="col-md-4">
+      <div class="ticket-card">
+        <h5>Parking</h5>
+        <p class="text-muted mb-0">Paid parking available at the main entrance for cars and two-wheelers.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="ticket-card">
+        <h5>Photography Rules</h5>
+        <p class="text-muted mb-0">Photography is allowed. Tripods and video cameras may require permission.</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="ticket-card">
+        <h5>Best Time to Visit</h5>
+        <p class="text-muted mb-0">Mornings are ideal for a peaceful tour and photography.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & GOOGLE MAP -->
+<section id="contact" class="mb-5">
+  <h3 class="section-title">Contact & Location</h3>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="history-card">
+        <h5>Contact</h5>
+        Phone: +91-XXXX-XXXXXX <br>
+        Email: <a href="mailto:info@chowmahallapalace.in">info@chowmahallapalace.in</a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="history-card">
+        <h5>Find Us</h5>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.199856002914!2d78.47195347494188!3d17.361577183497326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99d28f08a0ed%3A0x6d61a0dadc31e85!2sChowmahalla%20Palace!5e0!3m2!1sen!2sin!4v1732612512000!5m2!1sen!2sin" 
+          width="100%" 
+          height="350" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade" 
+          title="Chowmahalla Palace Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- BACK TO TOP -->
+<button id="topBtn" role="button" aria-label="Back to top">↑</button>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ================= DARK MODE =================
+const toggleBtn = document.getElementById("themeToggle");
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  toggleBtn.textContent = "☀️";
+}
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  if (document.body.classList.contains("dark-mode")) {
+    toggleBtn.textContent = "☀️";
+    localStorage.setItem("theme", "dark");
+  } else {
+    toggleBtn.textContent = "🌙";
+    localStorage.setItem("theme", "light");
+  }
+});
+
+// BACK TO TOP BUTTON
+const topBtn = document.getElementById("topBtn");
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+topBtn.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+</script>
+
+</body>
+</html>
